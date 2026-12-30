@@ -1,9 +1,12 @@
 import { SQUARES, MAP } from './data.js';
 import * as T from './text.js';
+import { watchImages } from './images.js';
 
 const { UI, MOTIFS, WORKSHOPS, PLACES, QUILTS } = T;
 const $ = (s, el = document) => el.querySelector(s);
 const main = $('#main'), viewer = $('#viewer');
+
+watchImages();
 
 /* ---------- language ---------- */
 let lang = 0; // 0 English, 1 Spanish
@@ -19,7 +22,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const byN = new Map(SQUARES.map(s => [s.n, s]));
 const code = n => 'Q' + String(n).padStart(3, '0');
 const url = n => '#square-' + code(n).toLowerCase();
-const small = n => `img/sq/${code(n)}.jpg`, large = n => `img/lg/${code(n)}.jpg`;
+const V = '?v=2'; // raise when a square's image file changes, so phones do not keep the old one
+const small = n => `img/sq/${code(n)}.jpg${V}`, large = n => `img/lg/${code(n)}.jpg${V}`;
 const desc = s => (lang ? s.es : s.en);
 const title = s => s.title || t(UI.untitled);
 const quiltOf = n => QUILTS.find(q => q.cells.includes(n));

@@ -1,4 +1,5 @@
 // Virtual gallery: the five quilts on the walls of a white room. Loaded only when the page is opened.
+import { retry, loaded } from './images.js';
 import * as THREE from './vendor/three.module.min.js';
 
 const CELL = 1, GAP = 0.09, EDGE = 0.24, PX = 300;
@@ -81,7 +82,8 @@ export function start({ stage, bar, t, text, UI, quilts, small, label, open }) {
     q.cells.forEach((n, j) => {
       const x = EDGE + GAP + (j % q.cols) * (CELL + GAP), y = EDGE + GAP + Math.floor(j / q.cols) * (CELL + GAP);
       const im = new Image();
-      im.onload = () => { if (!alive) return; g.drawImage(im, x * k, y * k, CELL * k, CELL * k); tex.needsUpdate = true; dirty = true; };
+      im.onerror = () => { if (alive) retry(im); };
+      im.onload = () => { loaded(im); if (!alive) return; g.drawImage(im, x * k, y * k, CELL * k, CELL * k); tex.needsUpdate = true; dirty = true; };
       im.src = small(n);
       const hit = plane(CELL, CELL, new THREE.MeshBasicMaterial({ visible: false }));
       hit.position.set(x + CELL / 2 - W / 2, H / 2 - y - CELL / 2, 0.15); hit.userData = { n, i }; group.add(hit); targets.push(hit);
