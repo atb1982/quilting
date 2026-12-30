@@ -22,7 +22,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const byN = new Map(SQUARES.map(s => [s.n, s]));
 const code = n => 'Q' + String(n).padStart(3, '0');
 const url = n => '#square-' + code(n).toLowerCase();
-const V = '?v=2'; // raise when a square's image file changes, so phones do not keep the old one
+const V = '?v=3'; // raise when an image file changes, so phones do not keep the old one
 const small = n => `img/sq/${code(n)}.jpg${V}`, large = n => `img/lg/${code(n)}.jpg${V}`;
 const desc = s => (lang ? s.es : s.en);
 const title = s => s.title || t(UI.untitled);
@@ -75,7 +75,8 @@ const localTitle = s => (!s.title ? t(UI.untitled) : (s.tl === 'es') === !!lang 
 const year = s => (['w1', 'w3'].includes(s.w) ? 2025 : 2026);
 const caption = s => `<span class="cap"><i>${esc(localTitle(s))}</i>, ${year(s)}<small>${PLACES[shop(s.w).place].name}, ${code(s.n)}</small></span>`;
 const work = (n, size = 'sq') => `<a class="work" href="${url(n)}">${img(n, size, 'loading="lazy"')}${caption(byN.get(n))}</a>`;
-const detailOf = (file, n) => `<figure class="bleed"><a href="${url(n)}"><img src="img/ph/${file}.jpg" alt="${t(UI.detail)} ${code(n)}. ${esc(desc(byN.get(n)))}"></a>
+const WIDE = { hero: 2400, 'detail-b': 2200 }; // these also have a smaller file for phones
+const detailOf = (file, n) => `<figure class="bleed"><a href="${url(n)}"><img src="img/ph/${file}.jpg${V}" ${WIDE[file] ? `srcset="img/ph/${file}-m.jpg${V} 1600w, img/ph/${file}.jpg${V} ${WIDE[file]}w" sizes="(max-width: 720px) 530px, 100vw"` : ''} alt="${t(UI.detail)} ${code(n)}. ${esc(desc(byN.get(n)))}"></a>
   <figcaption class="wrap">${t(UI.detail)} <a href="${url(n)}"><i>${esc(localTitle(byN.get(n)))}</i></a>, ${year(byN.get(n))}. ${PLACES[shop(byN.get(n).w).place].name}</figcaption></figure>`;
 
 function home() {
@@ -136,7 +137,7 @@ function square(n) {
         ${s.tags.length ? `<dt>${t(UI.alsoWith)}</dt><dd>${s.tags.map(k => `<button class="link" data-tag="${k}">${t(MOTIFS[k])}</button>`).join(', ')}</dd>` : ''}
         <dt>${t(UI.number)}</dt><dd>${code(n)}</dd></dl></div>
       <div class="texts">${words}<section><h2>${t(UI.what)}</h2><p>${esc(desc(s))}</p></section></div></div>
-    ${s.sketch ? block(UI.sketch, `<figure class="sketch"><img src="img/sk/${code(n)}.jpg" alt="${t(UI.sketch)}, ${code(n)}" loading="lazy"><figcaption>${t(UI.sketchNote)}</figcaption></figure>`) : ''}
+    ${s.sketch ? block(UI.sketch, `<figure class="sketch"><img src="img/sk/${code(n)}.jpg${V}" alt="${t(UI.sketch)}, ${code(n)}" loading="lazy"><figcaption>${t(UI.sketchNote)}</figcaption></figure>`) : ''}
     ${quilt ? block(UI.place, `<div class="mini">${quiltHTML(quilt, { current: n })}</div>`) : ''}</article>`;
 }
 
@@ -159,7 +160,7 @@ function workshops() {
   const P = T.WORKSHOPS_PAGE;
   const strip = w => SQUARES.filter(s => s.w === w.id).map(s => tile(s.n)).join('');
   return `${head(P.h, P.p)}
-    ${block(P.momentsH, `<div class="moments">${P.moments.map(m => `<figure><img src="img/ph/${m.img}.jpg" alt="${esc(t(m.alt))}" loading="lazy"><figcaption><h3>${t(m.h)}</h3><p>${t(m.p)}</p></figcaption></figure>`).join('')}</div>`, 'stack')}
+    ${block(P.momentsH, `<div class="moments">${P.moments.map(m => `<figure><img src="img/ph/${m.img}.jpg${V}" alt="${esc(t(m.alt))}" loading="lazy"><figcaption><h3>${t(m.h)}</h3><p>${t(m.p)}</p></figcaption></figure>`).join('')}</div>`, 'stack')}
     ${block(P.mapH, `${map()}<ul class="places">${Object.entries(PLACES).map(([k, p]) => `<li><h3>${p.name}</h3><p>${t(p.partner)}</p><p class="meta">${t(p.line)}</p></li>`).join('')}</ul>`)}
     <section class="wrap"><h2>${t(P.sessionsH)}</h2>${WORKSHOPS.map(w => `<article class="session" data-place="${w.place}"><div><h3 tabindex="-1">${PLACES[w.place].name}</h3><p>${t(w.date)}</p></div><div><p>${t(w.text)}</p><p class="meta">${t(w.partner)}${w.people ? `<br>${w.people} ${t(UI.participants)}` : ''}</p>
       ${w.n ? `<div class="strip" tabindex="0" role="group" aria-label="${t(w.name)}">${strip(w)}</div>` : ''}</div></article>`).join('')}</section>`;
@@ -201,7 +202,7 @@ function project() {
 
 function team() {
   const P = T.TEAM;
-  return `${head(P.h, P.p)}<section class="wrap people">${P.people.map(p => `<article><img src="img/ph/${p.img}.jpg" alt="${p.n}" width="470" height="470"><h2>${p.n}</h2><p class="meta">${t(p.r)}</p><p>${t(p.t)}</p>
+  return `${head(P.h, P.p)}<section class="wrap people">${P.people.map(p => `<article><img src="img/ph/${p.img}.jpg${V}" alt="${p.n}" width="470" height="470"><h2>${p.n}</h2><p class="meta">${t(p.r)}</p><p>${t(p.t)}</p>
       <p><a href="mailto:${p.mail}">${p.mail}</a>${p.link ? `<br><a href="${p.link}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</p></article>`).join('')}</section>
     ${block(P.partnersH, `<div class="cols">${P.partners.map(([n, c, d]) => `<div><h3>${t(n)}</h3><p class="meta">${c}, NC</p><p>${t(d)}</p></div>`).join('')}</div>`)}
     ${[[P.thanksH, P.thanks], [P.fundH, P.fund], [P.citeH, P.cite], [P.aboutH, P.about]].map(([h, p]) => block(h, `<p>${t(p)}</p>`)).join('')}`;

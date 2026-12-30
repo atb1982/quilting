@@ -10,9 +10,9 @@ The site is plain HTML, CSS and JavaScript, with no build step. To see it locall
 | Squares: titles, makers' words, translations, descriptions, motifs | `js/data.js` |
 | Colors and layout | `css/style.css` |
 | Virtual gallery | `js/room.js` |
-| Image loading on weak connections | `js/images.js` (when a square's image file changes, raise `V` in `js/app.js`) |
+| Image loading on weak connections | `js/images.js` (when an image file changes, raise `V` in `js/app.js`) |
 
-Images: `img/lg` and `img/sq` hold each square at 1400 and 480 pixels, `img/sk` the sketches, and `img/ph` the workshop photographs and portraits.
+Images: `img/lg` and `img/sq` hold each square at 1400 and 640 pixels, `img/sk` the sketches, and `img/ph` the workshop photographs and portraits.
 
 Before adding an image, crop or blur names and faces in the file itself. Everything committed here stays in the repository's history.
 

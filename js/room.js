@@ -2,7 +2,7 @@
 import { retry, loaded } from './images.js';
 import * as THREE from './vendor/three.module.min.js';
 
-const CELL = 1, GAP = 0.09, EDGE = 0.24, PX = 300;
+const CELL = 1, GAP = 0.09, EDGE = 0.24, PX = innerWidth > 800 ? 420 : 300;
 const ROOM = { w: 19, d: 15, h: 7 }, EYE = 3;
 // Where each quilt hangs: wall, and distance along it from the wall's center.
 const PLACE = { 1: ['left', 2.9], 2: ['left', -5], 3: ['back', -4], 4: ['back', 4], 5: ['right', 0] };

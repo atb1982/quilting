@@ -6,6 +6,7 @@ const failed = new Map();
 function attempt(im) {
   const f = failed.get(im); if (!f) return;
   clearTimeout(f.timer);
+  im.removeAttribute('srcset');
   im.src = `${f.src}${f.src.includes('?') ? '&' : '?'}retry=${Date.now()}`;
 }
 export function retry(im) {
