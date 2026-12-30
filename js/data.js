@@ -204,8 +204,8 @@ export const SQUARES = [
   "tags": [
    "trees"
   ],
-  "en": "Swirling denim clouds over autumn leaves linked by a line of yellow yarn.",
-  "es": "Nubes de mezclilla en remolino sobre hojas de otoño unidas por un hilo de lana amarilla."
+  "en": "Autumn leaves and a red feather linked by a line of yellow yarn, above swirling shapes in denim.",
+  "es": "Hojas de otoño y una pluma roja unidas por un hilo de lana amarilla, sobre formas de mezclilla en remolino."
  },
  {
   "n": 19,
@@ -451,8 +451,8 @@ export const SQUARES = [
    "house",
    "aid"
   ],
-  "en": "A curving road with traffic cones and trucks above a decorated house and a band of blue water.",
-  "es": "Una carretera curva con conos y camiones sobre una casa decorada y una franja de agua azul.",
+  "en": "A decorated house among green trees, under a band of blue, with three figures on a road lined with trucks and traffic cones.",
+  "es": "Una casa decorada entre árboles verdes, bajo una franja azul, con tres figuras en una carretera con camiones y conos.",
   "title": "Cambio Helene",
   "tl": "es",
   "tt": "Change, Helene",
@@ -468,8 +468,8 @@ export const SQUARES = [
    "mountains",
    "sun"
   ],
-  "en": "A large yellow sun over hills made from floral, dotted and plain fabrics.",
-  "es": "Un gran sol amarillo sobre colinas de telas floreadas, de puntos y lisas.",
+  "en": "A large yellow sun beside hills made from floral, dotted and plain fabrics.",
+  "es": "Un gran sol amarillo junto a colinas de telas floreadas, de puntos y lisas.",
   "title": "The beautiful night summer",
   "tl": "en",
   "tt": "La hermosa noche de verano",

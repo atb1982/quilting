@@ -113,19 +113,19 @@ export const PLACES = {
 // Working layouts. Border colors run top, right, bottom, left.
 export const QUILTS = [
   { id: 1, name: ['Asheville, October 2025', 'Asheville, octubre de 2025'], cols: 5, border: ['#C8C640', '#DC3E7B', '#008F50', '#C55F22'],
-    cells: [20, 21, 13, 12, 8, 6, 9, 10, 16, 23, 15, 17, 5, 3, 4],
+    cells: [23, 9, 8, 21, 17, 15, 13, 4, 10, 16, 12, 6, 5, 3, 20],
     text: ['Fifteen squares from the first La Milpa workshop, one year after the storm.', 'Quince cuadros del primer taller en La Milpa, un año después de la tormenta.'] },
   { id: 2, name: ['Boone, October 2025', 'Boone, octubre de 2025'], cols: 3, border: ['#BD579F', '#007FD9', '#638E2E', '#D55036'],
-    cells: [11, 7, 67, 2, 22, 18, 19, 1, 14],
+    cells: [2, 14, 11, 22, 67, 1, 18, 19, 7],
     text: ['Nine squares from the Watauga County Public Library, the smallest of the five quilts.', 'Nueve cuadros de la Biblioteca Pública del Condado de Watauga, el más pequeño de los cinco quilts.'] },
   { id: 3, name: ['Asheville, March 2026', 'Asheville, marzo de 2026'], cols: 4, border: ['#CA933C', '#C75B42', '#6C9534', '#1B7ED8'],
-    cells: [24, 26, 37, 25, 38, 35, 27, 29, 39, 31, 33, 32, 34, 30, 36, 28],
+    cells: [36, 38, 37, 30, 28, 35, 25, 27, 26, 34, 32, 33, 39, 24, 29, 31],
     text: ['Sixteen squares from the return to La Milpa, with rivers, repair trucks and six suns.', 'Dieciséis cuadros del regreso a La Milpa, con ríos, camiones de reparación y seis soles.'] },
   { id: 4, name: ['Morganton, first quilt', 'Morganton, primer quilt'], cols: 4, border: ['#C75290', '#0090E1', '#7F9832', '#D74D3C'],
-    cells: [41, 56, 58, 59, 49, 62, 44, 57, 48, 51, 47, 60, 50, 45, 54, 40],
+    cells: [40, 44, 62, 60, 49, 41, 42, 56, 58, 47, 45, 50, 54, 48, 51, 57],
     text: ['Sixteen squares by students who worked at the TOSS Studio in March 2026.', 'Dieciséis cuadros de estudiantes que trabajaron en el TOSS Studio en marzo de 2026.'] },
   { id: 5, name: ['Morganton, second quilt', 'Morganton, segundo quilt'], cols: 5, border: ['#D08C1B', '#7F6FCB', '#90B536', '#D45135'],
-    cells: [46, 61, 53, 52, 42, 65, 55, 64, 43, 63],
+    cells: [53, 46, 52, 55, 63, 59, 61, 65, 64, 43],
     text: ['Ten more squares from the two Morganton sessions, set in two rows.', 'Diez cuadros más de las dos sesiones de Morganton, dispuestos en dos filas.'] }
 ];
 
