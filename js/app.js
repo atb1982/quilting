@@ -149,8 +149,8 @@ function quilts() {
 
 function map() {
   const pins = Object.entries(PLACES).map(([k, p]) => {
-    const [x, y] = MAP.pins[k], left = k === 'marshall' || k === 'asheville';
-    return `<a href="#place-${k}" aria-label="${p.name}: ${t(p.line)}"><circle class="pin" cx="${x}" cy="${y}" r="9"/><text x="${left ? x - 20 : x + 20}" y="${y + 10}" text-anchor="${left ? 'end' : 'start'}">${p.name}</text></a>`;
+    const [x, y] = MAP.pins[k];
+    return `<a href="#place-${k}" aria-label="${p.name}: ${t(p.line)}"><circle class="pin" cx="${x}" cy="${y}" r="9"/><text x="${x + 20}" y="${y + 10}">${p.name}</text></a>`;
   }).join('');
   return `<svg class="map" viewBox="0 0 1000 570" role="group" aria-label="${t(T.WORKSHOPS_PAGE.mapAlt)}"><path class="land" d="${MAP.state}"/><path class="lines" d="${MAP.lines}"/>${pins}</svg>`;
 }
